@@ -6,7 +6,7 @@ import psycopg
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://postgres:tu_password@localhost:5432/triple_diario_helen",
+    "postgresql://postgres:Dani20056@localhost:5432/triple_diario_helen",
 )
 
 PALABRAS_PROHIBIDAS = ["tonto", "idiota", "estupido", "estúpido", "inutil", "inútil"]
