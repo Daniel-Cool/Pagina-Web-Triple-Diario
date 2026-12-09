@@ -1,8 +1,10 @@
 import os
 import re
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import psycopg
+
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
@@ -13,6 +15,14 @@ PALABRAS_PROHIBIDAS = ["tonto", "idiota", "estupido", "estúpido", "inutil", "in
 
 app = FastAPI(title="API Triple Diario - Colegio Helen Lee Lassen")
 
+# Configuración de CORS para permitir conexiones desde Lovable y desarrollo local
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Puedes restringir a los dominios exactos de Lovable cuando quieras
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class PublicacionInput(BaseModel):
     id_autor_usuario: int
